@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - C.T. Ngqobe Foundation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/logo.png" type="image/x-icon">
+
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #d4af37;
+            --accent: #e63946;
+            --light: #f8f9fa;
+            --dark: #0d1b2a;
+            --text: #2d3748;
+            --gray: #718096;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--light);
+            color: var(--text);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 50px;
+            width: 50px;
+            object-fit: contain;
+        }
+
+        .logo h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.8rem;
+            margin: 0;
+            color: var(--primary);
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-links a.active {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .contact-hero {
+            min-height: 65vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(26, 54, 93, 0.95) 0%, rgba(13, 27, 42, 0.96) 100%);
+            color: white;
+            padding: 140px 0 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('images/contact-bg.jpg') center/cover no-repeat;
+            opacity: 0.22;
+        }
+
+        .contact-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(212,175,55,0.18), transparent 35%);
+        }
+
+        .contact-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.18);
+            color: white;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 8px 18px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+
+        .contact-hero h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 3.5rem;
+            margin-bottom: 18px;
+            line-height: 1.2;
+        }
+
+        .contact-hero p {
+            font-size: 1.18rem;
+            margin-bottom: 35px;
+            opacity: 0.92;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Generic */
+        section {
+            padding: 85px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Merriweather', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 999px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 860px;
+            margin: 0 auto 45px;
+            color: var(--gray);
+            font-size: 1.08rem;
+            line-height: 1.8;
+        }
+
+        /* Contact section */
+        .contact-section {
+            background: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .contact-form-container,
+        .contact-info {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 36px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-form-container h3,
+        .contact-info h3.section-mini {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 1.6rem;
+            font-family: 'Merriweather', serif;
+            margin-bottom: 18px;
+        }
+
+        .contact-form-container p.helper-text {
+            margin-top: 0;
+            margin-bottom: 28px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #d8dee6;
+            border-radius: var(--radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: var(--secondary);
+            color: white;
+            padding: 15px 22px;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: block;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(230, 57, 70, 0.18);
+        }
+
+        .form-note {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Contact info */
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            margin-bottom: 28px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .info-content h4 {
+            margin: 0 0 8px;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .info-content p,
+        .info-content a {
+            margin: 0;
+            color: var(--gray);
+            line-height: 1.7;
+            text-decoration: none;
+        }
+
+        .info-content a:hover {
+            color: var(--primary);
+        }
+
+        /* Purpose cards */
+        .contact-purposes {
+            background: var(--light);
+        }
+
+        .purpose-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .purpose-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .purpose-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .purpose-card h3 {
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+
+        .purpose-card p {
+            margin-bottom: 0;
+            line-height: 1.75;
+        }
+
+        /* Map */
+        .map-section {
+            background: white;
+        }
+
+        .map-container {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            min-height: 340px;
+            background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .map-placeholder {
+            color: var(--gray);
+        }
+
+        .map-placeholder i {
+            font-size: 4rem;
+            color: var(--secondary);
+            margin-bottom: 18px;
+        }
+
+        .map-placeholder h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* CTA */
+        .contact-cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-cta h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.4rem;
+            margin-bottom: 18px;
+        }
+
+        .contact-cta p {
+            max-width: 820px;
+            margin: 0 auto;
+            line-height: 1.9;
+            opacity: 0.92;
+            font-size: 1.08rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 35px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline-dark {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline-dark:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo img {
+            height: 60px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links h4,
+        .footer-contact h4 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .contact-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact-hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .contact-form-container,
+            .contact-info {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="images/logo.png" alt="C.T. Ngqobe Foundation Logo">
+                    <div>
+                        <h1>C.T. Ngqobe</h1>
+                        <p>Choral Foundation & Career Guidance</p>
+                    </div>
+                </div>
+
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                    <a href="about.html"><i class="fas fa-user"></i> About</a>
+                    <a href="programs.html"><i class="fas fa-music"></i> Programs</a>
+                    <a href="career.html"><i class="fas fa-graduation-cap"></i> Career</a>
+                    <a href="media.html"><i class="fas fa-video"></i> Media</a>
+                    <a href="promote.html"><i class="fas fa-megaphone"></i> Promote</a>
+                    <a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a>
+                    <a href="songs.html"><i class="fas fa-list-music"></i> Songs</a>
+                    <a href="funding.html"><i class="fas fa-hand-holding-heart"></i> Support</a>
+                    <a href="contact.html" class="active" style="background: var(--secondary); color: white; padding: 10px 25px; border-radius: 20px;"><i class="fas fa-envelope"></i> Contact</a>
+                </div>
+
+                <button class="mobile-menu-btn" aria-label="Open mobile menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="contact-hero-content">
+                <span class="hero-label">Contact & Enquiries</span>
+                <h1>Let’s Connect</h1>
+                <p>
+                    Reach out for general enquiries, partnership ideas, archive contributions, performances, community support, or questions about the legacy of C.T. Ngqobe.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">
+                        <i class="fas fa-envelope"></i> Send a Message
+                    </a>
+                    <a href="tel:0822942066" class="btn btn-secondary">
+                        <i class="fas fa-phone"></i> Call Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">
+                We welcome messages from choirs, schools, communities, supporters, media platforms, and anyone interested in helping preserve and grow this legacy.
+            </p>
+
+            <div class="contact-content">
+                <!-- Form -->
+                <div class="contact-form-container">
+                    <h3>Send Us a Message</h3>
+                    <p class="helper-text">
+                        Use the form below to reach out. This contact form currently provides a message confirmation on the page and can later be connected to EmailJS, Firebase, or another live email solution.
+                    </p>
+
+                    <form id="contactForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" class="form-control" placeholder="your.email@example.com" required>
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="subject">Subject *</label>
+                                <select id="subject" class="form-control" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="programs">Programs & Initiatives</option>
+                                    <option value="events">Events & Legacy Archive</option>
+                                    <option value="songs">Songs / Musical Works</option>
+                                    <option value="media">Media / Performance Sharing</option>
+                                    <option value="partnership">Partnership or Collaboration</option>
+                                    <option value="support">Support / Contribution</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="message">Your Message *</label>
+                                <textarea id="message" class="form-control" placeholder="Write your message here..." required></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+
+                        <p class="form-note">
+                            For now, this form shows a success message after submission. A live email integration can be added later.
+                        </p>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <h3 class="section-mini">Contact Information</h3>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Location</h4>
+                            <p>
+                                31 Edge Road<br>
+                                Beacon Bay<br>
+                                East London, 5241<br>
+                                Eastern Cape, South Africa
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Phone</h4>
+                            <p><a href="tel:0822942066">082 294 2066</a></p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Email</h4>
+                            <p>
+                                <a href="mailto:sakumzingqobes@gmail.com">sakumzingqobes@gmail.com</a><br>
+                                <a href="mailto:sakumzi@sakhysisa.co.za">sakumzi@sakhysisa.co.za</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Reach Out About</h4>
+                            <p>
+                                Legacy preservation, community work, performance sharing, collaborations, programs, and archive contributions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Purposes -->
+    <section class="contact-purposes">
+        <div class="container">
+            <h2 class="section-title">How We Can Connect</h2>
+            <p class="section-subtitle">
+                There are many ways to engage with the foundation and contribute to the legacy.
+            </p>
+
+            <div class="purpose-grid">
+                <div class="purpose-card">
+                    <h3>Archive Contributions</h3>
+                    <p>Share photographs, event details, booklets, song titles, recordings, and other historical materials.</p>
+                </div>
+
+                <div class="purpose-card">
+                    <h3>Choir & Performance Enquiries</h3>
+                    <p>Reach out if your choir performs, studies, or wishes to honour the music of C.T. Ngqobe.</p>
+                </div>
+
+                <div class="purpose-card">
+                    <h3>Community & Youth Support</h3>
+                    <p>Connect around mentorship, development ideas, digital promotion, and community-based initiatives.</p>
+                </div>
+
+                <div class="purpose-card">
+                    <h3>Partnership Opportunities</h3>
+                    <p>Collaborate with the foundation through schools, churches, cultural groups, media, or community platforms.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map -->
+    <section class="map-section">
+        <div class="container">
+            <h2 class="section-title">Find Us</h2>
+            <p class="section-subtitle">
+                You can also use the location below to get directions to Beacon Bay, East London.
+            </p>
+
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>31 Edge Road, Beacon Bay</h3>
+                    <p>East London, 5241, Eastern Cape</p>
+                    <p style="margin-top: 20px;">
+                        <a href="https://maps.google.com/?q=31+Edge+Road,+Beacon+Bay,+East+London,+5241"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-primary"
+                           style="padding: 10px 20px; font-size: 0.95rem;">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="contact-cta">
+        <div class="container">
+            <h2>Stay Connected to the Legacy</h2>
+            <p>
+                Follow the journey, share memories, contribute materials, and help grow a respectful digital home for the music, story, and impact of C.T. Ngqobe.
+            </p>
+
+            <div class="cta-buttons">
+                <a href="promote.html" class="btn btn-primary">
+                    <i class="fas fa-bullhorn"></i> Promote Your Work
+                </a>
+                <a href="events.html" class="btn btn-secondary">
+                    <i class="fas fa-calendar-check"></i> View Legacy Events
+                </a>
+                <a href="media.html" class="btn btn-secondary">
+                    <i class="fas fa-photo-video"></i> Explore Media
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/logo.png" alt="Logo">
+                    <p>Preserving musical heritage while building future leaders.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About C.T. Ngqobe</a>
+                    <a href="programs.html">Programs</a>
+                    <a href="career.html">Career Guidance</a>
+                    <a href="songs.html">Musical Works</a>
+                    <a href="funding.html">Support & Funding</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 31 Edge Road, Beacon Bay, East London, 5241</p>
+                    <p><i class="fas fa-phone"></i> 082 294 2066</p>
+                    <p><i class="fas fa-envelope"></i> sakumzingqobes@gmail.com</p>
+                    <p><i class="fas fa-envelope"></i> sakumzi@sakhysisa.co.za</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 C.T. Ngqobe Choral Foundation & Career Guidance. All rights reserved.</p>
+                <p>Created with <i class="fas fa-heart" style="color: #e63946;"></i> to honor C.T. Ngqobe's legacy</p>
+                <p class="powered-by">Powered by <a href="https://sakhysisa.co.za" target="_blank" rel="noopener" style="color: var(--secondary); font-weight: 700; text-decoration: none;">SakhySisa IT Solutions</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = navLinks.style.display === 'flex';
+
+            if (isOpen) {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.background = 'white';
+                navLinks.style.padding = '20px';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '1001';
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (!targetId || targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+
+                    if (window.innerWidth <= 768) {
+                        navLinks.style.display = 'none';
+                    }
+                }
+            });
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value.trim();
+
+            if (!name || !email || !subject || !message) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+
+            alert(`Thank you, ${name}. Your message has been captured successfully.`);
+
+            this.reset();
+        });
+
+        const purposeCards = document.querySelectorAll('.purpose-card, .contact-form-container, .contact-info');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 100);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        purposeCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

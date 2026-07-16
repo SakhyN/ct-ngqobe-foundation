@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Guidance - C.T. Ngqobe Foundation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/logo.png" type="image/x-icon">
+
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #d4af37;
+            --accent: #e63946;
+            --light: #f8f9fa;
+            --dark: #0d1b2a;
+            --text: #2d3748;
+            --gray: #718096;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--light);
+            color: var(--text);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 50px;
+            width: 50px;
+            object-fit: contain;
+        }
+
+        .logo h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.8rem;
+            margin: 0;
+            color: var(--primary);
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-links a.active {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .career-hero {
+            min-height: 65vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(26, 54, 93, 0.95) 0%, rgba(13, 27, 42, 0.96) 100%);
+            color: white;
+            padding: 140px 0 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .career-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('images/career-bg.jpg') center/cover no-repeat;
+            opacity: 0.22;
+        }
+
+        .career-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(212,175,55,0.18), transparent 35%);
+        }
+
+        .career-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.18);
+            color: white;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 8px 18px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+
+        .career-hero h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 3.5rem;
+            margin-bottom: 18px;
+            line-height: 1.2;
+        }
+
+        .career-hero p {
+            font-size: 1.18rem;
+            margin-bottom: 35px;
+            opacity: 0.92;
+            max-width: 820px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        section {
+            padding: 85px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Merriweather', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 999px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 860px;
+            margin: 0 auto 45px;
+            color: var(--gray);
+            font-size: 1.08rem;
+            line-height: 1.8;
+        }
+
+        .career-intro {
+            background: white;
+        }
+
+        .intro-box {
+            max-width: 980px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .intro-box p {
+            margin: 0;
+            line-height: 1.9;
+            font-size: 1.05rem;
+        }
+
+        .career-programs {
+            background: var(--light);
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px 26px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary);
+        }
+
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.14);
+        }
+
+        .program-icon {
+            width: 76px;
+            height: 76px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.9rem;
+            transition: var(--transition);
+        }
+
+        .program-card:hover .program-icon {
+            background: var(--secondary);
+            transform: scale(1.08);
+        }
+
+        .program-card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+            text-align: center;
+        }
+
+        .program-tag {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.10);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .program-card p {
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .program-card ul {
+            padding-left: 18px;
+            margin: 0 0 22px;
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        .program-footer {
+            margin-top: auto;
+        }
+
+        .mentorship-section {
+            background: white;
+        }
+
+        .mentorship-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .mentorship-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background: #ddd;
+        }
+
+        .mentorship-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 360px;
+        }
+
+        .mentorship-text h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .mentorship-text p {
+            line-height: 1.9;
+            margin-bottom: 16px;
+        }
+
+        .mentorship-points {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 24px;
+        }
+
+        .mentorship-points li {
+            padding: 8px 0 8px 25px;
+            position: relative;
+            line-height: 1.7;
+        }
+
+        .mentorship-points li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .income-section {
+            background: var(--light);
+        }
+
+        .income-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .income-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .income-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .income-card h3 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .income-card p {
+            margin-bottom: 0;
+            line-height: 1.75;
+        }
+
+        .resources-section {
+            background: white;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 26px;
+        }
+
+        .resource-card {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .resource-card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .resource-card p {
+            line-height: 1.75;
+            margin-bottom: 18px;
+        }
+
+        .career-note {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .career-note h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.2rem;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        .career-note p {
+            max-width: 840px;
+            margin: 0 auto;
+            line-height: 1.9;
+            opacity: 0.92;
+            font-size: 1.08rem;
+        }
+
+        .career-cta {
+            background: white;
+            text-align: center;
+        }
+
+        .career-cta h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.4rem;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .career-cta p {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            color: var(--gray);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 35px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .btn-light-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-light-outline:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo img {
+            height: 60px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links h4,
+        .footer-contact h4 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .career-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .mentorship-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .career-hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .program-card,
+            .resource-card,
+            .income-card {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="images/logo.png" alt="C.T. Ngqobe Foundation Logo">
+                    <div>
+                        <h1>C.T. Ngqobe</h1>
+                        <p>Choral Foundation & Career Guidance</p>
+                    </div>
+                </div>
+
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                    <a href="about.html"><i class="fas fa-user"></i> About</a>
+                    <a href="programs.html"><i class="fas fa-music"></i> Programs</a>
+                    <a href="career.html" class="active"><i class="fas fa-graduation-cap"></i> Career</a>
+                    <a href="media.html"><i class="fas fa-video"></i> Media</a>
+                    <a href="promote.html"><i class="fas fa-megaphone"></i> Promote</a>
+                    <a href="songs.html"><i class="fas fa-list-music"></i> Songs</a>
+                    <a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a>
+                    <a href="funding.html"><i class="fas fa-hand-holding-heart"></i> Support</a>
+                    <a href="contact.html" style="background: var(--secondary); color: white; padding: 10px 25px; border-radius: 20px;"><i class="fas fa-envelope"></i> Contact</a>
+                </div>
+
+                <button class="mobile-menu-btn" aria-label="Open mobile menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="career-hero">
+        <div class="container">
+            <div class="career-hero-content">
+                <span class="hero-label">Career Guidance & Growth</span>
+                <h1>Helping People Move Forward With Purpose</h1>
+                <p>
+                    This section reflects the foundation’s practical side — supporting young people, job seekers, creatives, and communities through guidance, mentorship, digital support, and opportunities for growth.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#programs" class="btn btn-primary">
+                        <i class="fas fa-arrow-down"></i> Explore Career Support
+                    </a>
+                    <a href="contact.html" class="btn btn-light-outline">
+                        <i class="fas fa-envelope"></i> Request Support
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro -->
+    <section class="career-intro">
+        <div class="container">
+            <div class="intro-box">
+                <p>
+                    While rooted in the legacy of C.T. Ngqobe as an educator, mentor, and leader, this part of the foundation also looks ahead. It creates room for practical support that can help people navigate careers, build confidence, present themselves better, and grow through both education and digital opportunity.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs -->
+    <section class="career-programs" id="programs">
+        <div class="container">
+            <h2 class="section-title">Career Support Areas</h2>
+            <p class="section-subtitle">
+                These are the kinds of support services and development areas this platform can offer and grow into over time.
+            </p>
+
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>CV & Job Readiness Support</h3>
+                    <span class="program-tag">Practical Support</span>
+                    <p>
+                        Helping individuals present themselves better through CV support, application guidance, job readiness, and confidence building.
+                    </p>
+                    <ul>
+                        <li>CV and profile support</li>
+                        <li>Application guidance</li>
+                        <li>Interview preparation basics</li>
+                        <li>Professional presentation support</li>
+                    </ul>
+                    <div class="program-footer">
+                        <a href="contact.html" class="btn btn-secondary">Enquire</a>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Student & Youth Guidance</h3>
+                    <span class="program-tag">Growth & Direction</span>
+                    <p>
+                        Supporting learners and young people with encouragement, direction, educational planning, and exposure to future possibilities.
+                    </p>
+                    <ul>
+                        <li>Career conversations</li>
+                        <li>Pathway exploration</li>
+                        <li>Motivation and mentoring</li>
+                        <li>Educational support direction</li>
+                    </ul>
+                    <div class="program-footer">
+                        <a href="contact.html" class="btn btn-secondary">Connect</a>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Digital Empowerment</h3>
+                    <span class="program-tag">Modern Opportunity</span>
+                    <p>
+                        Creating room for digital skills, online confidence, and simple practical support that can help people operate better in today’s world.
+                    </p>
+                    <ul>
+                        <li>Digital literacy support</li>
+                        <li>Online visibility basics</li>
+                        <li>Simple technology guidance</li>
+                        <li>Digital growth opportunities</li>
+                    </ul>
+                    <div class="program-footer">
+                        <a href="contact.html" class="btn btn-secondary">Express Interest</a>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Promotion & Personal Branding</h3>
+                    <span class="program-tag">Income Potential</span>
+                    <p>
+                        Helping people, groups, or initiatives present their work online more clearly through visibility, promotion, and digital storytelling.
+                    </p>
+                    <ul>
+                        <li>Online promotion guidance</li>
+                        <li>Showcasing talent or services</li>
+                        <li>Basic branding support</li>
+                        <li>Community visibility online</li>
+                    </ul>
+                    <div class="program-footer">
+                        <a href="promote.html" class="btn btn-secondary">Promote Your Work</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mentorship -->
+    <section class="mentorship-section">
+        <div class="container">
+            <div class="mentorship-content">
+                <div class="mentorship-image">
+                    <img src="images/children4.jpg" alt="Mentorship Session">
+                </div>
+
+                <div class="mentorship-text">
+                    <h2>Mentorship That Can Grow With the Platform</h2>
+                    <p>
+                        Mentorship does not always have to begin as a large formal program. It can start with guidance, support, conversations, and practical help — then grow into workshops, one-on-one sessions, and structured development over time.
+                    </p>
+                    <p>
+                        This is where the foundation can become both impactful and sustainable: by helping people move forward while also creating meaningful service offerings around that support.
+                    </p>
+
+                    <ul class="mentorship-points">
+                        <li>One-on-one guidance sessions</li>
+                        <li>Career support conversations</li>
+                        <li>Youth and student encouragement</li>
+                        <li>Practical next-step planning</li>
+                        <li>Mentorship that can later become paid or booked services</li>
+                    </ul>
+
+                    <a href="contact.html" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Ask About Mentorship
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Income / Monetization -->
+    <section class="income-section">
+        <div class="container">
+            <h2 class="section-title">Ways This Page Can Create Value</h2>
+            <p class="section-subtitle">
+                This website can support impact and income at the same time, especially when services are presented clearly and professionally.
+            </p>
+
+            <div class="income-grid">
+                <div class="income-card">
+                    <h3>Consultations</h3>
+                    <p>Offer paid or scheduled guidance sessions for CV support, career direction, or digital growth.</p>
+                </div>
+
+                <div class="income-card">
+                    <h3>Workshops</h3>
+                    <p>Run youth, school, choir, or community workshops around development, guidance, and digital skills.</p>
+                </div>
+
+                <div class="income-card">
+                    <h3>Promotion Services</h3>
+                    <p>Help individuals and small groups improve their online visibility through simple digital promotion support.</p>
+                </div>
+
+                <div class="income-card">
+                    <h3>Partnered Programs</h3>
+                    <p>Work with schools, churches, or community groups on funded or sponsored support initiatives.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources -->
+    <section class="resources-section">
+        <div class="container">
+            <h2 class="section-title">Career Resources</h2>
+            <p class="section-subtitle">
+                These support tools can be added and expanded over time as the platform grows.
+            </p>
+
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h3>CV Templates & Guidance</h3>
+                    <p>Helpful materials for presenting experience, education, and strengths in a clearer and more professional way.</p>
+                    <a href="contact.html" class="btn btn-secondary">Request Support</a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Career Preparation Materials</h3>
+                    <p>Basic guidance around applications, interviews, planning, and moving from uncertainty into action.</p>
+                    <a href="contact.html" class="btn btn-secondary">Learn More</a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Digital Growth Support</h3>
+                    <p>Resources that can later include online profile guidance, promotion support, and practical digital tools.</p>
+                    <a href="promote.html" class="btn btn-secondary">Explore Promotion</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Note -->
+    <section class="career-note">
+        <div class="container">
+            <h2>Impact First. Sustainability Too.</h2>
+            <p>
+                A page like this can do more than inspire. It can become a doorway for meaningful support, professional services, and income-generating opportunities that still align with the values of mentorship, dignity, growth, and service.
+            </p>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="career-cta">
+        <div class="container">
+            <h2>Ready to Build Something Useful?</h2>
+            <p>
+                Whether you need guidance, want to support a young person, promote your work, or explore a practical partnership, this platform can grow into a space that offers both value and opportunity.
+            </p>
+
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn btn-primary">
+                    <i class="fas fa-calendar-check"></i> Schedule Enquiry
+                </a>
+                <a href="programs.html" class="btn btn-secondary">
+                    <i class="fas fa-layer-group"></i> View Programs
+                </a>
+                <a href="promote.html" class="btn btn-secondary">
+                    <i class="fas fa-bullhorn"></i> Promote Your Work
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/logo.png" alt="Logo">
+                    <p>Preserving musical heritage while building future leaders.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="programs.html">Programs</a>
+                    <a href="career.html">Career Guidance</a>
+                    <a href="events.html">Events Gallery</a>
+                    <a href="funding.html">Support & Funding</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 31 Edge Road, Beacon Bay, East London, 5241</p>
+                    <p><i class="fas fa-phone"></i> 082 294 2066</p>
+                    <p><i class="fas fa-envelope"></i> sakumzingqobes@gmail.com</p>
+                    <p><i class="fas fa-envelope"></i> sakumzi@sakhysisa.co.za</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 C.T. Ngqobe Choral Foundation & Career Guidance. All rights reserved.</p>
+                <p>Created with <i class="fas fa-heart" style="color: #e63946;"></i> to honor C.T. Ngqobe's legacy</p>
+                <p class="powered-by">Powered by <a href="https://sakhysisa.co.za" target="_blank" rel="noopener" style="color: var(--secondary); font-weight: 700; text-decoration: none;">SakhySisa IT Solutions</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = navLinks.style.display === 'flex';
+
+            if (isOpen) {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.background = 'white';
+                navLinks.style.padding = '20px';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '1001';
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (!targetId || targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+
+                    if (window.innerWidth <= 768) {
+                        navLinks.style.display = 'none';
+                    }
+                }
+            });
+        });
+
+        const animatedCards = document.querySelectorAll('.program-card, .income-card, .resource-card');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 100);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        animatedCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Events Admin - C.T. Ngqobe Foundation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/logo.png" type="image/x-icon">
+    <style>
+        body { background: #eef1f5; }
+        .admin-wrap { max-width: 960px; margin: 60px auto; padding: 0 20px; }
+        .admin-head { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; flex-wrap: wrap; }
+        .admin-head img { height: 54px; width: 54px; object-fit: contain; }
+        .admin-head h1 { font-family: 'Merriweather', serif; color: var(--primary); font-size: 1.6rem; margin: 0; }
+        .admin-mode { font-size: .8rem; font-weight: 700; padding: 5px 12px; border-radius: 20px; }
+        .mode-demo { background: #fff3cd; color: #856404; }
+        .mode-live { background: #d4edda; color: #155724; }
+        .panel { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; margin-bottom: 25px; }
+        .panel h2 { font-family: 'Merriweather', serif; color: var(--primary); font-size: 1.2rem; margin-bottom: 18px; }
+        .field { margin-bottom: 15px; }
+        .field label { display: block; font-weight: 600; font-size: .88rem; margin-bottom: 6px; color: var(--text); }
+        .field input, .field textarea, .field select {
+            width: 100%; padding: 11px 14px; border: 1px solid #d5dbe3; border-radius: 8px;
+            font-family: 'Inter', sans-serif; font-size: .95rem; background: #fbfcfe;
+        }
+        .field textarea { min-height: 90px; resize: vertical; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+        .check { display: flex; gap: 10px; align-items: center; font-size: .92rem; }
+        .check input { width: auto; }
+        .btn-row { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+        .abtn { border: none; cursor: pointer; padding: 12px 26px; border-radius: 8px; font-weight: 700; font-family: 'Inter', sans-serif; font-size: .95rem; }
+        .abtn-save { background: var(--primary); color: #fff; }
+        .abtn-cancel { background: #e3e7ee; color: var(--text); }
+        .ev-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #eef0f4; flex-wrap: wrap; }
+        .ev-row:last-child { border-bottom: none; }
+        .ev-row strong { color: var(--primary); }
+        .ev-row small { color: var(--gray); display: block; margin-top: 2px; }
+        .ev-actions button { border: none; cursor: pointer; background: #eef1f6; border-radius: 7px; padding: 8px 13px; margin-left: 6px; font-size: .85rem; }
+        .ev-actions .del { background: #fdecec; color: #b02a37; }
+        .gate { max-width: 400px; margin: 12vh auto; text-align: center; }
+        .gate img { height: 70px; margin: 0 auto 15px; }
+        .toast { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); background: var(--primary); color: #fff; padding: 12px 25px; border-radius: 30px; font-size: .9rem; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 50; }
+        .toast.show { opacity: 1; }
+        .back-link { color: var(--gray); font-size: .88rem; text-decoration: none; }
+        .back-link:hover { color: var(--secondary); }
+        .powered-by { text-align: center; color: var(--gray); font-size: .8rem; margin: 30px 0 10px; }
+        .powered-by a { color: var(--secondary); font-weight: 700; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <!-- PIN gate -->
+    <div class="admin-wrap gate panel" id="gate">
+        <img src="images/logo.png" alt="Foundation logo">
+        <h1 style="font-family:'Merriweather',serif;color:var(--primary);font-size:1.3rem;margin-bottom:8px;">Events Admin</h1>
+        <p style="color:var(--gray);font-size:.9rem;margin-bottom:18px;">Enter the admin PIN to manage events.</p>
+        <div class="field"><input type="password" id="pin" placeholder="Admin PIN" inputmode="numeric" autocomplete="off"></div>
+        <button class="abtn abtn-save" id="pin-go" style="width:100%;">Unlock</button>
+        <p id="pin-err" style="color:#b02a37;font-size:.85rem;margin-top:12px;display:none;">Incorrect PIN. Try again.</p>
+        <p style="margin-top:20px;"><a class="back-link" href="events.html"><i class="fas fa-arrow-left"></i> Back to Events page</a></p>
+    </div>
+
+    <!-- Admin panel -->
+    <div class="admin-wrap" id="admin" style="display:none;">
+        <div class="admin-head">
+            <img src="images/logo.png" alt="Foundation logo">
+            <div style="flex:1;">
+                <h1>Events Admin</h1>
+                <a class="back-link" href="events.html"><i class="fas fa-arrow-left"></i> Back to public Events page</a>
+            </div>
+            <span class="admin-mode" id="mode-pill"></span>
+        </div>
+
+        <div class="panel">
+            <h2 id="form-title"><i class="fas fa-calendar-plus"></i> Publish a new event</h2>
+            <input type="hidden" id="ev-id">
+            <div class="field"><label for="ev-title">Event title *</label><input id="ev-title" placeholder="e.g. C.T. Ngqobe Memorial Choral Tribute"></div>
+            <div class="grid-2">
+                <div class="field"><label for="ev-date">Date *</label><input id="ev-date" type="date"></div>
+                <div class="field"><label for="ev-time">Start time</label><input id="ev-time" type="time"></div>
+            </div>
+            <div class="grid-2">
+                <div class="field"><label for="ev-venue">Venue</label><input id="ev-venue" placeholder="e.g. Community Hall"></div>
+                <div class="field"><label for="ev-town">Town / City</label><input id="ev-town" placeholder="e.g. East London"></div>
+            </div>
+            <div class="grid-2">
+                <div class="field">
+                    <label for="ev-cat">Category</label>
+                    <select id="ev-cat">
+                        <option>Tribute Concert</option>
+                        <option>Workshop</option>
+                        <option>Memorial Gathering</option>
+                        <option>Fundraiser</option>
+                        <option>Community Event</option>
+                        <option>Announcement</option>
+                    </select>
+                </div>
+                <div class="field" style="display:flex;align-items:end;">
+                    <label class="check" style="margin-bottom:10px;"><input type="checkbox" id="ev-rsvp" checked> Allow WhatsApp RSVP</label>
+                </div>
+            </div>
+            <div class="field"><label for="ev-desc">Description</label><textarea id="ev-desc" placeholder="What is this event about? Who should attend?"></textarea></div>
+            <div class="btn-row">
+                <button class="abtn abtn-save" id="save-btn"><i class="fas fa-check"></i> Publish event</button>
+                <button class="abtn abtn-cancel" id="cancel-btn" style="display:none;">Cancel edit</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2><i class="fas fa-list"></i> Published events</h2>
+            <div id="ev-list"><p style="color:var(--gray);">Loading…</p></div>
+        </div>
+
+        <p class="powered-by">Powered by <a href="https://sakhysisa.co.za" target="_blank" rel="noopener">SakhySisa IT Solutions</a></p>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/site-config.js"></script>
+    <script src="js/events-data.js"></script>
+    <script>
+    (function () {
+        'use strict';
+        var $ = function (id) { return document.getElementById(id); };
+        var latest = [];
+
+        function toast(msg) {
+            var t = $('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(function () { t.classList.remove('show'); }, 2200);
+        }
+
+        function esc(s) {
+            return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        }
+
+        /* ---- PIN gate ---- */
+        function unlock() {
+            if ($('pin').value === String(SITE_CONFIG.ADMIN_PIN)) {
+                sessionStorage.setItem('ctn_admin', '1');
+                $('gate').style.display = 'none';
+                $('admin').style.display = 'block';
+                boot();
+            } else {
+                $('pin-err').style.display = 'block';
+            }
+        }
+        $('pin-go').addEventListener('click', unlock);
+        $('pin').addEventListener('keydown', function (e) { if (e.key === 'Enter') unlock(); });
+        if (sessionStorage.getItem('ctn_admin') === '1') {
+            $('gate').style.display = 'none';
+            $('admin').style.display = 'block';
+            boot();
+        }
+
+        /* ---- form ---- */
+        function clearForm() {
+            $('ev-id').value = '';
+            ['ev-title','ev-date','ev-time','ev-venue','ev-town','ev-desc'].forEach(function (id) { $(id).value = ''; });
+            $('ev-cat').selectedIndex = 0;
+            $('ev-rsvp').checked = true;
+            $('form-title').innerHTML = '<i class="fas fa-calendar-plus"></i> Publish a new event';
+            $('save-btn').innerHTML = '<i class="fas fa-check"></i> Publish event';
+            $('cancel-btn').style.display = 'none';
+        }
+
+        function fillForm(ev) {
+            $('ev-id').value = ev.id;
+            $('ev-title').value = ev.title || '';
+            $('ev-date').value = ev.date || '';
+            $('ev-time').value = ev.time || '';
+            $('ev-venue').value = ev.venue || '';
+            $('ev-town').value = ev.town || '';
+            $('ev-desc').value = ev.description || '';
+            $('ev-cat').value = ev.category || 'Tribute Concert';
+            $('ev-rsvp').checked = !!ev.rsvp;
+            $('form-title').innerHTML = '<i class="fas fa-pen"></i> Edit event';
+            $('save-btn').innerHTML = '<i class="fas fa-check"></i> Save changes';
+            $('cancel-btn').style.display = 'inline-block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        $('cancel-btn').addEventListener('click', clearForm);
+
+        $('save-btn').addEventListener('click', function () {
+            var ev = {
+                id: $('ev-id').value || undefined,
+                title: $('ev-title').value.trim(),
+                date: $('ev-date').value,
+                time: $('ev-time').value,
+                venue: $('ev-venue').value.trim(),
+                town: $('ev-town').value.trim(),
+                description: $('ev-desc').value.trim(),
+                category: $('ev-cat').value,
+                rsvp: $('ev-rsvp').checked
+            };
+            if (!ev.title || !ev.date) { toast('Title and date are required'); return; }
+            if (ev.id) {
+                var existing = latest.find(function (e) { return e.id === ev.id; });
+                if (existing && existing.createdAt) ev.createdAt = existing.createdAt;
+            }
+            EventsData.save(ev).then(function () {
+                toast(ev.id ? 'Event updated' : 'Event published');
+                clearForm();
+            }).catch(function (err) { toast('Error: ' + err.message); });
+        });
+
+        /* ---- list ---- */
+        function renderList(events) {
+            latest = events;
+            var box = $('ev-list');
+            if (!events.length) {
+                box.innerHTML = '<p style="color:var(--gray);">No events published yet.</p>';
+                return;
+            }
+            box.innerHTML = events.map(function (ev) {
+                return '<div class="ev-row">' +
+                    '<div><strong>' + esc(ev.title) + '</strong>' +
+                    '<small>' + esc(ev.date) + (ev.time ? ' · ' + esc(ev.time) : '') +
+                    (ev.venue ? ' · ' + esc(ev.venue) : '') + (ev.town ? ', ' + esc(ev.town) : '') +
+                    ' · ' + esc(ev.category || '') + '</small></div>' +
+                    '<div class="ev-actions">' +
+                    '<button data-edit="' + ev.id + '"><i class="fas fa-pen"></i> Edit</button>' +
+                    '<button class="del" data-del="' + ev.id + '"><i class="fas fa-trash"></i> Delete</button>' +
+                    '</div></div>';
+            }).join('');
+        }
+
+        $('ev-list').addEventListener('click', function (e) {
+            var btn = e.target.closest('button');
+            if (!btn) return;
+            if (btn.dataset.edit) {
+                var ev = latest.find(function (x) { return x.id === btn.dataset.edit; });
+                if (ev) fillForm(ev);
+            }
+            if (btn.dataset.del) {
+                if (confirm('Delete this event? This cannot be undone.')) {
+                    EventsData.remove(btn.dataset.del).then(function () { toast('Event deleted'); });
+                }
+            }
+        });
+
+        function boot() {
+            var pill = $('mode-pill');
+            pill.textContent = EventsData.mode === 'live' ? 'LIVE (Firebase)' : 'DEMO MODE (this device only)';
+            pill.className = 'admin-mode ' + (EventsData.mode === 'live' ? 'mode-live' : 'mode-demo');
+            EventsData.init().then(function () {
+                EventsData.subscribe(renderList);
+            }).catch(function (err) {
+                $('ev-list').innerHTML = '<p style="color:#b02a37;">Could not connect: ' + esc(err.message) + '</p>';
+            });
+        }
+    })();
+    </script>
+</body>
+</html>

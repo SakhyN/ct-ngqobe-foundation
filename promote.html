@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promote Your Choir - C.T. Ngqobe Foundation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/logo.png" type="image/x-icon">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #d4af37;
+            --accent: #e63946;
+            --light: #f8f9fa;
+            --dark: #0d1b2a;
+            --text: #2d3748;
+            --gray: #718096;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--light);
+            color: var(--text);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header - SAME AS CAREER */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo img {
+            height: 50px;
+            width: 50px;
+            object-fit: contain;
+        }
+        
+        .logo h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.8rem;
+            margin: 0;
+            color: var(--primary);
+        }
+        
+        .logo p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin: 0;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+            background: rgba(212, 175, 55, 0.1);
+        }
+        
+        .nav-links a.active {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        /* Hero Section - SAME STRUCTURE, DIFFERENT BACKGROUND */
+        .promote-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 120px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .promote-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('images/choir-bg.jpg') center/cover no-repeat;
+            opacity: 0.3;
+        }
+        
+        .promote-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+        
+        .promote-hero h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .promote-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        /* Submission Form Section - SIMILAR TO CAREER PROGRAMS */
+        .promote-form {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-family: 'Merriweather', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary);
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .file-upload-area {
+            border: 2px dashed var(--secondary);
+            border-radius: var(--radius);
+            padding: 40px;
+            text-align: center;
+            background: rgba(212, 175, 55, 0.05);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 20px;
+        }
+        
+        .file-upload-area:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .file-upload-area i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        /* Benefits Section - SIMILAR TO SUCCESS STORIES */
+        .benefits-section {
+            padding: 80px 0;
+            background: var(--light);
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .benefit-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .benefit-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        /* Guidelines Section - SIMILAR TO MENTORSHIP */
+        .guidelines-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .guidelines-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .guidelines-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .guidelines-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .guidelines-text h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        /* CTA Section - SAME AS CAREER */
+        .promote-cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        /* Footer - SAME AS CAREER */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo img {
+            height: 60px;
+            margin-bottom: 15px;
+        }
+        
+        .footer-links h4 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .footer-links a {
+            display: block;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+        
+        /* Responsive - SAME AS CAREER */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .promote-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .guidelines-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                background: none;
+                border: none;
+                color: var(--primary);
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .promote-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .benefit-card {
+                padding: 30px 20px;
+            }
+            
+            .form-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header - SAME AS CAREER -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="images/logo.png" alt="C.T. Ngqobe Foundation Logo">
+                    <div>
+                        <h1>C.T. Ngqobe</h1>
+                        <p>Choral Foundation & Career Guidance</p>
+                    </div>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                    <a href="about.html"><i class="fas fa-user"></i> About</a>
+                    <a href="programs.html"><i class="fas fa-music"></i> Programs</a>
+                    <a href="career.html"><i class="fas fa-graduation-cap"></i> Career</a>
+                    <a href="media.html"><i class="fas fa-video"></i> Media</a>
+                    <a href="promote.html" class="active"><i class="fas fa-megaphone"></i> Promote</a>
+                    <a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a>
+                    <a href="songs.html"><i class="fas fa-list-music"></i> Songs</a>
+                    <a href="funding.html"><i class="fas fa-hand-holding-heart"></i> Support</a>
+                    <a href="contact.html" style="background: var(--secondary); color: white; padding: 10px 25px; border-radius: 20px;"><i class="fas fa-envelope"></i> Contact</a>
+                </div>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section - SAME STRUCTURE AS CAREER -->
+    <section class="promote-hero">
+        <div class="container">
+            <div class="promote-hero-content">
+                <h1>Promote Your Choir</h1>
+                <p>Showcase your choir's talent to a wider audience and connect with opportunities. Share your performances of C.T. Ngqobe's compositions and get featured on our platform.</p>
+                <a href="#submit" class="btn btn-primary">
+                    <i class="fas fa-upload"></i> Submit Your Performance
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Submission Form - SIMILAR TO CAREER PROGRAMS SECTION -->
+    <section class="promote-form" id="submit">
+        <div class="container">
+            <h2 class="section-title">Performance Submission</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 30px; color: var(--gray); font-size: 1.1rem;">
+                Share your choir's performance of C.T. Ngqobe's compositions with our community
+            </p>
+            
+            <div class="form-container">
+                <form id="promoteForm">
+                    <div class="form-group">
+                        <label for="choirName">Choir Name *</label>
+                        <input type="text" id="choirName" class="form-control" placeholder="Enter your choir's full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">Location *</label>
+                        <input type="text" id="location" class="form-control" placeholder="City, Province, Country" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactName">Contact Person *</label>
+                        <input type="text" id="contactName" class="form-control" placeholder="Full name of contact person" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" class="form-control" placeholder="contact@choir.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="composition">Composition Performed *</label>
+                        <select id="composition" class="form-control" required>
+                            <option value="">Select composition</option>
+                            <option value="amandl">Amandl' Omthandazo</option>
+                            <option value="crucifixion">The Crucifixion</option>
+                            <option value="makhe">Makhe Sijonge I-RDP</option>
+                            <option value="phantsi">Phantsi Ngobusela</option>
+                            <option value="other">Other Composition</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="performanceDate">Performance Date *</label>
+                        <input type="date" id="performanceDate" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Performance Description *</label>
+                        <textarea id="description" class="form-control" placeholder="Tell us about your performance, venue, audience, and any special highlights..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Upload Media Files</label>
+                        <div class="file-upload-area" onclick="document.getElementById('fileUpload').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h3>Click to upload files</h3>
+                            <p>Videos (MP4, MOV) or Photos (JPG, PNG) - Max 100MB</p>
+                            <input type="file" id="fileUpload" multiple style="display: none;">
+                        </div>
+                        <div id="fileList"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="videoLinks">Video Links (Optional)</label>
+                        <input type="text" id="videoLinks" class="form-control" placeholder="YouTube, Facebook, or other video URLs">
+                        <small style="color: var(--gray);">Separate multiple links with commas</small>
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 30px;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem;">
+                            <i class="fas fa-paper-plane"></i> Submit Performance
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section - SIMILAR TO SUCCESS STORIES -->
+    <section class="benefits-section">
+        <div class="container">
+            <h2 class="section-title">Why Promote With Us</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 30px; color: var(--gray); font-size: 1.1rem;">
+                Benefits of sharing your choir's performance on our platform
+            </p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Wider Audience</h3>
+                    <p>Reach music enthusiasts, choral communities, and potential collaborators across South Africa and beyond.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Recognition</h3>
+                    <p>Get featured on our website and social media, with proper credit to your choir and conductor.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Networking</h3>
+                    <p>Connect with other choirs, music directors, and opportunities for collaborations and festivals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guidelines Section - SIMILAR TO MENTORSHIP -->
+    <section class="guidelines-section">
+        <div class="container">
+            <div class="guidelines-content">
+                <div class="guidelines-image">
+                    <img src="images/choir-performance.jpg" alt="Choir Performance">
+                </div>
+                <div class="guidelines-text">
+                    <h2>Submission Guidelines</h2>
+                    <p>To ensure the best representation of your choir and compliance with our standards, please follow these guidelines:</p>
+                    
+                    <div style="margin-top: 30px;">
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">Requirements:</h3>
+                        <ul style="color: var(--gray);">
+                            <li>Performances must be of C.T. Ngqobe's compositions</li>
+                            <li>Video quality: Minimum 720p resolution</li>
+                            <li>Clear audio without background noise</li>
+                            <li>Permission from all choir members to share the recording</li>
+                            <li>Include composition name and performance date</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="#submit" class="btn btn-primary" style="margin-top: 30px;">
+                        <i class="fas fa-upload"></i> Submit Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section - SAME AS CAREER -->
+    <section class="promote-cta">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Ready to Showcase Your Choir?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Share your choir's talent and help preserve the musical legacy of C.T. Ngqobe. Your performance could inspire the next generation of musicians.
+            </p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="#submit" class="btn btn-primary">
+                    <i class="fas fa-upload"></i> Submit Performance
+                </a>
+                <a href="media.html" class="btn btn-secondary">
+                    <i class="fas fa-play-circle"></i> View Featured Choirs
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - SAME AS CAREER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/logo.png" alt="Logo">
+                    <p>Preserving musical heritage while building future leaders.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="programs.html">Programs</a>
+                    <a href="career.html">Career Guidance</a>
+                    <a href="promote.html">Promote Your Choir</a>
+                    <a href="funding.html">Support & Funding</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 31 Edge Road, Beacon Bay, East London, 5241</p>
+                    <p><i class="fas fa-phone"></i> 082 294 2066</p>
+                    <p><i class="fas fa-envelope"></i> sakumzingqobes@gmail.com</p>
+                    <p><i class="fas fa-envelope"></i> sakumzi@sakhysisa.co.za</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 C.T. Ngqobe Choral Foundation & Career Guidance. All rights reserved.</p>
+                <p>Created with <i class="fas fa-heart" style="color: #e63946;"></i> to honor C.T. Ngqobe's legacy</p>
+                <p class="powered-by">Powered by <a href="https://sakhysisa.co.za" target="_blank" rel="noopener" style="color: var(--secondary); font-weight: 700; text-decoration: none;">SakhySisa IT Solutions</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle - SAME AS CAREER
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.background = 'white';
+                navLinks.style.padding = '20px';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+            }
+        });
+        
+        // Smooth scroll for anchor links - SAME AS CAREER
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // File upload functionality
+        const fileUpload = document.getElementById('fileUpload');
+        const fileList = document.getElementById('fileList');
+        
+        fileUpload.addEventListener('change', function() {
+            fileList.innerHTML = '';
+            const files = Array.from(this.files);
+            
+            if (files.length > 0) {
+                const list = document.createElement('ul');
+                list.style.cssText = 'list-style: none; padding: 0; margin-top: 10px;';
+                
+                files.forEach(file => {
+                    const listItem = document.createElement('li');
+                    listItem.style.cssText = 'background: #f0f0f0; padding: 8px 12px; margin: 5px 0; border-radius: 5px; display: flex; align-items: center; gap: 10px;';
+                    listItem.innerHTML = `<i class="fas fa-file" style="color: var(--secondary);"></i> ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+                    list.appendChild(listItem);
+                });
+                
+                fileList.appendChild(list);
+            }
+        });
+        
+        // Form submission
+        document.getElementById('promoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const choirName = document.getElementById('choirName').value;
+            const contactName = document.getElementById('contactName').value;
+            
+            // Basic validation
+            if (!choirName || !contactName) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Show success message (in real app, this would send to server)
+            alert(`Thank you, ${contactName}! Your submission for "${choirName}" has been received. We will review it and contact you soon.`);
+            
+            // Reset form
+            this.reset();
+            fileList.innerHTML = '';
+        });
+        
+        // Animation for benefit cards - SIMILAR TO CAREER
+        const benefitCards = document.querySelectorAll('.benefit-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.style.opacity = '1';
+                        entry.style.transform = 'translateY(0)';
+                    }, index * 100);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        benefitCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

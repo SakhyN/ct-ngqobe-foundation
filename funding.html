@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support & Funding - C.T. Ngqobe Foundation</title>
+    <meta name="description" content="Partner with the C.T. Ngqobe Choral Foundation & Career Guidance — an Eastern Cape arts, culture and youth development initiative preserving choral heritage and guiding young people toward opportunity.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/logo.png" type="image/x-icon">
+    <style>
+        /* ===== Funding page ===== */
+        .funding-hero {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 65%, #24466f 100%);
+            color: #fff;
+            padding: 170px 0 90px;
+            position: relative;
+            overflow: hidden;
+        }
+        .funding-hero::after {
+            content: '\266B';
+            position: absolute;
+            right: -20px; bottom: -60px;
+            font-size: 22rem;
+            color: rgba(212, 175, 55, 0.08);
+            line-height: 1;
+            pointer-events: none;
+        }
+        .funding-hero .eyebrow {
+            display: inline-block;
+            color: var(--secondary);
+            letter-spacing: 3px;
+            font-size: .82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+        .funding-hero h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 3rem;
+            line-height: 1.2;
+            max-width: 750px;
+            margin-bottom: 20px;
+        }
+        .funding-hero p {
+            max-width: 680px;
+            font-size: 1.12rem;
+            color: rgba(255,255,255,.88);
+            margin-bottom: 30px;
+        }
+        .section-pad { padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-family: 'Merriweather', serif; color: var(--primary); font-size: 2.1rem; margin-bottom: 12px; }
+        .section-title p { color: var(--gray); max-width: 640px; margin: 0 auto; }
+
+        /* pillars */
+        .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 25px; }
+        .pillar {
+            background: #fff; border-radius: var(--radius); box-shadow: var(--shadow);
+            padding: 32px 28px; border-top: 4px solid var(--secondary);
+        }
+        .pillar i { font-size: 1.8rem; color: var(--secondary); margin-bottom: 15px; }
+        .pillar h3 { font-family: 'Merriweather', serif; color: var(--primary); font-size: 1.18rem; margin-bottom: 10px; }
+        .pillar p { color: var(--gray); font-size: .95rem; }
+
+        /* alignment table */
+        .align-band { background: var(--dark); color: #fff; }
+        .align-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .align-card {
+            background: rgba(255,255,255,.05); border: 1px solid rgba(212,175,55,.25);
+            border-radius: var(--radius); padding: 26px;
+        }
+        .align-card h4 { color: var(--secondary); font-size: 1rem; margin-bottom: 8px; }
+        .align-card p { color: rgba(255,255,255,.78); font-size: .9rem; }
+        .align-band .section-title h2 { color: #fff; }
+        .align-band .section-title p { color: rgba(255,255,255,.7); }
+
+        /* governance */
+        .gov-box {
+            background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow);
+            padding: 40px; max-width: 860px; margin: 0 auto;
+        }
+        .gov-box ul { list-style: none; padding: 0; }
+        .gov-box li { padding: 12px 0; border-bottom: 1px solid #eef0f4; display: flex; gap: 14px; align-items: baseline; font-size: .97rem; }
+        .gov-box li:last-child { border-bottom: none; }
+        .gov-box li i { color: var(--secondary); }
+        .gov-note { background: #fdf6e3; border-left: 4px solid var(--secondary); padding: 16px 20px; border-radius: 8px; margin-top: 22px; font-size: .9rem; color: #6b5b1e; }
+
+        /* donate */
+        .donate-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; max-width: 980px; margin: 0 auto; }
+        @media (max-width: 820px) { .donate-grid { grid-template-columns: 1fr; } }
+        .donate-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 34px; }
+        .donate-card h3 { font-family: 'Merriweather', serif; color: var(--primary); margin-bottom: 16px; }
+        .bank-line { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #dfe4ea; font-size: .95rem; }
+        .bank-line span:first-child { color: var(--gray); }
+        .bank-line span:last-child { font-weight: 700; color: var(--text); }
+        .donate-cta { background: var(--primary); color: #fff; }
+        .donate-cta h3 { color: #fff; }
+        .donate-cta p { color: rgba(255,255,255,.85); font-size: .95rem; margin-bottom: 20px; }
+        .donate-cta .btn { display: inline-flex; align-items: center; gap: 8px; margin: 6px 8px 6px 0; }
+
+        @media (max-width: 768px) {
+            .funding-hero { padding: 140px 0 70px; }
+            .funding-hero h1 { font-size: 2.2rem; }
+            .section-pad { padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="images/logo.png" alt="C.T. Ngqobe Foundation Logo">
+                    <div>
+                        <h1>C.T. Ngqobe</h1>
+                        <p>Choral Foundation & Career Guidance</p>
+                    </div>
+                </div>
+
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                    <a href="about.html"><i class="fas fa-user"></i> About</a>
+                    <a href="programs.html"><i class="fas fa-music"></i> Programs</a>
+                    <a href="career.html"><i class="fas fa-graduation-cap"></i> Career</a>
+                    <a href="media.html"><i class="fas fa-video"></i> Media</a>
+                    <a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a>
+                    <a href="funding.html" class="active"><i class="fas fa-hand-holding-heart"></i> Support</a>
+                    <a href="contact.html" style="background: var(--secondary); color: white; padding: 10px 25px; border-radius: 20px;"><i class="fas fa-envelope"></i> Contact</a>
+                </div>
+
+                <button class="mobile-menu-btn" aria-label="Open mobile menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="funding-hero">
+        <div class="container">
+            <span class="eyebrow">Arts & Culture · Social Development · Youth Empowerment</span>
+            <h1>Fund a legacy that keeps giving back</h1>
+            <p>
+                The C.T. Ngqobe Choral Foundation & Career Guidance preserves the choral heritage of the late
+                Thanduxolo Christian "C.T." Ngqobe — educator, composer and community leader — and turns that
+                legacy into working programmes: choral development, mentorship and career guidance for young
+                people in Buffalo City and the wider Eastern Cape.
+            </p>
+            <div class="hero-buttons">
+                <a href="#donate" class="btn btn-primary"><i class="fas fa-hand-holding-heart"></i> Support the Foundation</a>
+                <a href="#priorities" class="btn btn-secondary"><i class="fas fa-bullseye"></i> Funding Priorities</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why fund -->
+    <section class="section-pad" id="priorities">
+        <div class="container">
+            <div class="section-title">
+                <h2>What your funding makes possible</h2>
+                <p>Every rand is directed at three programme pillars rooted in the life's work of C.T. Ngqobe.</p>
+            </div>
+            <div class="pillars">
+                <div class="pillar">
+                    <i class="fas fa-music"></i>
+                    <h3>Choral Heritage & Arts Development</h3>
+                    <p>Tribute concerts, preservation of C.T. Ngqobe's compositions, choir development workshops, and platforms that give township and rural choirs visibility and performance opportunities.</p>
+                </div>
+                <div class="pillar">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Youth Career Guidance</h3>
+                    <p>Career guidance days for Grade 8–12 learners, bursary and funding information sessions, and mentorship that connects young people to real study and work pathways.</p>
+                </div>
+                <div class="pillar">
+                    <i class="fas fa-people-group"></i>
+                    <h3>Community & Social Development</h3>
+                    <p>Music as social upliftment — memorial and community gatherings, school and church choir support, and safe, structured activities that build discipline, belonging and hope.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funder alignment -->
+    <section class="section-pad align-band">
+        <div class="container">
+            <div class="section-title">
+                <h2>Aligned with South African funding mandates</h2>
+                <p>The Foundation's work speaks directly to national and provincial funding priorities.</p>
+            </div>
+            <div class="align-grid">
+                <div class="align-card">
+                    <h4><i class="fas fa-landmark"></i> National Lotteries Commission (NLC)</h4>
+                    <p>Arts, Culture & National Heritage sector — heritage preservation, community arts, and cultural programmes.</p>
+                </div>
+                <div class="align-card">
+                    <h4><i class="fas fa-masks-theater"></i> Dept. of Sport, Arts & Culture (DSAC)</h4>
+                    <p>Living heritage, community arts development, and the Mzansi Golden Economy focus on cultural events.</p>
+                </div>
+                <div class="align-card">
+                    <h4><i class="fas fa-map"></i> ECPACC (Eastern Cape)</h4>
+                    <p>Provincial arts and culture council funding for Eastern Cape-based arts practitioners and organisations.</p>
+                </div>
+                <div class="align-card">
+                    <h4><i class="fas fa-hands-holding-child"></i> Dept. of Social Development</h4>
+                    <p>Youth development, community mobilisation and prevention programmes through structured arts activity.</p>
+                </div>
+                <div class="align-card">
+                    <h4><i class="fas fa-building"></i> Corporate CSI / SED</h4>
+                    <p>B-BBEE Socio-Economic Development spend — measurable youth, education and community impact in Buffalo City.</p>
+                </div>
+                <div class="align-card">
+                    <h4><i class="fas fa-heart"></i> Individuals & Alumni</h4>
+                    <p>Former students, choristers and communities touched by C.T. Ngqobe's teaching and music.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Governance -->
+    <section class="section-pad">
+        <div class="container">
+            <div class="section-title">
+                <h2>Governance & accountability</h2>
+                <p>We are building the Foundation on a proper compliance footing so every funder can give with confidence.</p>
+            </div>
+            <div class="gov-box">
+                <ul>
+                    <li><i class="fas fa-file-signature"></i> Founding constitution and governing committee established in honour of C.T. Ngqobe.</li>
+                    <li><i class="fas fa-certificate"></i> NPO registration (Department of Social Development): <strong>[NPO number — registration in progress]</strong></li>
+                    <li><i class="fas fa-receipt"></i> SARS PBO / Section 18A status for tax-deductible donations: <strong>[application planned]</strong></li>
+                    <li><i class="fas fa-university"></i> Dedicated bank account in the Foundation's name: <strong>[details published once open]</strong></li>
+                    <li><i class="fas fa-chart-line"></i> Annual narrative and financial reporting to all funders and partners.</li>
+                </ul>
+                <div class="gov-note">
+                    <i class="fas fa-info-circle"></i> Funders receive a full Foundation profile, programme budgets and reporting commitments on request — use the contact options below.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donate / partner -->
+    <section class="section-pad" id="donate" style="background:#eef1f6;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Give, partner or fund a programme</h2>
+                <p>Once-off gifts, monthly support, event sponsorship or full programme funding — every contribution keeps the music and the mentorship going.</p>
+            </div>
+            <div class="donate-grid">
+                <div class="donate-card">
+                    <h3><i class="fas fa-university"></i> Direct deposit / EFT</h3>
+                    <div class="bank-line"><span>Account name</span><span>C.T. Ngqobe Choral Foundation</span></div>
+                    <div class="bank-line"><span>Bank</span><span>[Bank name]</span></div>
+                    <div class="bank-line"><span>Account number</span><span>[Account number]</span></div>
+                    <div class="bank-line"><span>Branch code</span><span>[Branch code]</span></div>
+                    <div class="bank-line"><span>Reference</span><span>Your name / organisation</span></div>
+                    <p style="color:var(--gray);font-size:.85rem;margin-top:16px;">
+                        Banking details are published here as soon as the Foundation's account is active.
+                        Please email proof of payment so we can acknowledge your gift.
+                    </p>
+                </div>
+                <div class="donate-card donate-cta">
+                    <h3><i class="fas fa-handshake"></i> Talk to us about funding</h3>
+                    <p>Request the Foundation profile, propose a partnership, or sponsor an upcoming tribute concert or career guidance day.</p>
+                    <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://wa.me/27822942066?text=Hello%2C%20I%20would%20like%20to%20discuss%20supporting%20the%20C.T.%20Ngqobe%20Choral%20Foundation.">
+                        <i class="fab fa-whatsapp"></i> WhatsApp us
+                    </a>
+                    <a class="btn btn-secondary" href="mailto:sakumzingqobes@gmail.com?subject=Funding%20enquiry%20-%20C.T.%20Ngqobe%20Choral%20Foundation">
+                        <i class="fas fa-envelope"></i> Email a funding enquiry
+                    </a>
+                    <a class="btn btn-secondary" href="events.html#upcoming">
+                        <i class="fas fa-calendar-alt"></i> Sponsor an upcoming event
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/logo.png" alt="Logo">
+                    <p>Preserving musical heritage while building future leaders.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="programs.html">Programs</a>
+                    <a href="career.html">Career Guidance</a>
+                    <a href="events.html">Events & Archive</a>
+                    <a href="funding.html">Support & Funding</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 31 Edge Road, Beacon Bay, East London, 5241</p>
+                    <p><i class="fas fa-phone"></i> 082 294 2066</p>
+                    <p><i class="fas fa-envelope"></i> sakumzingqobes@gmail.com</p>
+                    <p><i class="fas fa-envelope"></i> sakumzi@sakhysisa.co.za</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 C.T. Ngqobe Choral Foundation & Career Guidance. All rights reserved.</p>
+                <p>Created with <i class="fas fa-heart" style="color: #e63946;"></i> to honor C.T. Ngqobe's legacy</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var btn = document.querySelector('.mobile-menu-btn');
+        var links = document.querySelector('.nav-links');
+        if (btn && links) btn.addEventListener('click', function () { links.classList.toggle('active'); });
+    });
+    </script>
+</body>
+</html>

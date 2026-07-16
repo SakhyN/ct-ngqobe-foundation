@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musical Works - C.T. Ngqobe Foundation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/logo.png" type="image/x-icon">
+
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #d4af37;
+            --accent: #e63946;
+            --light: #f8f9fa;
+            --dark: #0d1b2a;
+            --text: #2d3748;
+            --gray: #718096;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--light);
+            color: var(--text);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 50px;
+            width: 50px;
+            object-fit: contain;
+        }
+
+        .logo h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.8rem;
+            margin: 0;
+            color: var(--primary);
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-links a.active {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .songs-hero {
+            min-height: 65vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(26, 54, 93, 0.95) 0%, rgba(13, 27, 42, 0.96) 100%);
+            color: white;
+            padding: 140px 0 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .songs-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('images/music-bg.jpg') center/cover no-repeat;
+            opacity: 0.22;
+        }
+
+        .songs-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(212,175,55,0.18), transparent 35%);
+        }
+
+        .songs-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.18);
+            color: white;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 8px 18px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+
+        .songs-hero h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 3.5rem;
+            margin-bottom: 18px;
+            line-height: 1.2;
+        }
+
+        .songs-hero p {
+            font-size: 1.18rem;
+            margin-bottom: 35px;
+            opacity: 0.92;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Generic */
+        section {
+            padding: 85px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Merriweather', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 999px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 860px;
+            margin: 0 auto 45px;
+            color: var(--gray);
+            font-size: 1.08rem;
+            line-height: 1.8;
+        }
+
+        /* Overview */
+        .songs-overview {
+            background: white;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .overview-card {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary);
+        }
+
+        .overview-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .overview-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .overview-card h3 {
+            margin: 0 0 10px;
+            color: var(--primary);
+        }
+
+        .overview-card p {
+            margin: 0;
+            line-height: 1.75;
+        }
+
+        /* Featured works */
+        .featured-works {
+            background: var(--light);
+        }
+
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+
+        .work-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px 26px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid transparent;
+        }
+
+        .work-card:hover {
+            transform: translateY(-8px);
+            border-top-color: var(--secondary);
+        }
+
+        .work-icon {
+            width: 74px;
+            height: 74px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            font-size: 1.9rem;
+        }
+
+        .work-card h3 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-family: 'Merriweather', serif;
+        }
+
+        .work-tag {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.10);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .work-card p {
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        /* Catalogue status */
+        .catalogue-section {
+            background: white;
+        }
+
+        .catalogue-box {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+            border-radius: 22px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .catalogue-box h2 {
+            font-family: 'Merriweather', serif;
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 18px;
+            font-size: 2.2rem;
+        }
+
+        .catalogue-box p {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.9;
+            color: var(--text);
+        }
+
+        .catalogue-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 28px;
+            text-align: left;
+        }
+
+        .catalogue-item {
+            background: white;
+            padding: 16px 18px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .catalogue-item i {
+            color: var(--secondary);
+            margin-right: 8px;
+        }
+
+        /* Spotlight */
+        .spotlight-section {
+            background: var(--light);
+        }
+
+        .spotlight-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .spotlight-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background: #ddd;
+        }
+
+        .spotlight-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 360px;
+        }
+
+        .spotlight-text h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 18px;
+        }
+
+        .spotlight-text p {
+            line-height: 1.9;
+            margin-bottom: 16px;
+        }
+
+        .spotlight-points {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 24px;
+        }
+
+        .spotlight-points li {
+            padding: 8px 0 8px 25px;
+            position: relative;
+            line-height: 1.7;
+        }
+
+        .spotlight-points li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* Archive resources */
+        .resources-section {
+            background: white;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 26px;
+        }
+
+        .resource-card {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .resource-card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .resource-card p {
+            margin-bottom: 18px;
+            line-height: 1.75;
+        }
+
+        /* CTA */
+        .songs-cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .songs-cta h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.4rem;
+            margin-bottom: 18px;
+        }
+
+        .songs-cta p {
+            max-width: 820px;
+            margin: 0 auto;
+            line-height: 1.9;
+            opacity: 0.92;
+            font-size: 1.08rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 35px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline-dark {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline-dark:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo img {
+            height: 60px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links h4,
+        .footer-contact h4 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .songs-hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .spotlight-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .songs-hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .work-card,
+            .resource-card,
+            .overview-card {
+                padding: 24px 20px;
+            }
+
+            .catalogue-box {
+                padding: 35px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="images/logo.png" alt="C.T. Ngqobe Foundation Logo">
+                    <div>
+                        <h1>C.T. Ngqobe</h1>
+                        <p>Choral Foundation & Career Guidance</p>
+                    </div>
+                </div>
+
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                    <a href="about.html"><i class="fas fa-user"></i> About</a>
+                    <a href="programs.html"><i class="fas fa-music"></i> Programs</a>
+                    <a href="career.html"><i class="fas fa-graduation-cap"></i> Career</a>
+                    <a href="media.html"><i class="fas fa-video"></i> Media</a>
+                    <a href="promote.html"><i class="fas fa-megaphone"></i> Promote</a>
+                    <a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a>
+                    <a href="songs.html" class="active"><i class="fas fa-list-music"></i> Songs</a>
+                    <a href="funding.html"><i class="fas fa-hand-holding-heart"></i> Support</a>
+                    <a href="contact.html" style="background: var(--secondary); color: white; padding: 10px 25px; border-radius: 20px;"><i class="fas fa-envelope"></i> Contact</a>
+                </div>
+
+                <button class="mobile-menu-btn" aria-label="Open mobile menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="songs-hero">
+        <div class="container">
+            <div class="songs-hero-content">
+                <span class="hero-label">Music Catalogue & Archive</span>
+                <h1>Musical Works of C.T. Ngqobe</h1>
+                <p>
+                    Explore the growing catalogue of compositions by Thanduxolo Christian “C.T.” Ngqobe — a body of work that reflects sacred depth, community voice, and enduring choral legacy.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#catalogue" class="btn btn-primary">
+                        <i class="fas fa-music"></i> Explore Catalogue
+                    </a>
+                    <a href="media.html" class="btn btn-secondary">
+                        <i class="fas fa-play-circle"></i> View Performances
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="songs-overview">
+        <div class="container">
+            <h2 class="section-title">A Legacy in Song</h2>
+            <p class="section-subtitle">
+                The musical contribution of C.T. Ngqobe continues to live through compositions that speak to faith, culture, community, struggle, and hope.
+            </p>
+
+            <div class="overview-grid">
+                <div class="overview-card">
+                    <div class="overview-number">45</div>
+                    <h3>Known Compositions</h3>
+                    <p>A growing record of songs and musical works attributed to C.T. Ngqobe.</p>
+                </div>
+
+                <div class="overview-card">
+                    <div class="overview-number">Sacred</div>
+                    <h3>Spiritual Depth</h3>
+                    <p>Works rooted in worship, sacred reflection, and choral devotion.</p>
+                </div>
+
+                <div class="overview-card">
+                    <div class="overview-number">Community</div>
+                    <h3>Public Voice</h3>
+                    <p>Songs that reflect people, society, community life, and cultural expression.</p>
+                </div>
+
+                <div class="overview-card">
+                    <div class="overview-number">Archive</div>
+                    <h3>Growing Collection</h3>
+                    <p>This page will continue to expand as song titles and records are added from the booklet and other preserved materials.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Works -->
+    <section class="featured-works">
+        <div class="container">
+            <h2 class="section-title">Selected Works</h2>
+            <p class="section-subtitle">
+                A few notable compositions currently highlighted as part of the growing archive.
+            </p>
+
+            <div class="works-grid">
+                <div class="work-card">
+                    <div class="work-icon">
+                        <i class="fas fa-praying-hands"></i>
+                    </div>
+                    <h3>Amandl' Omthandazo</h3>
+                    <span class="work-tag">Sacred Anthem</span>
+                    <p>
+                        One of the best-known compositions associated with C.T. Ngqobe, remembered for its spiritual power and strong place within choral performance.
+                    </p>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-icon">
+                        <i class="fas fa-cross"></i>
+                    </div>
+                    <h3>The Crucifixion</h3>
+                    <span class="work-tag">Major Work / Sacred Drama</span>
+                    <p>
+                        A landmark work widely associated with his artistic legacy, reflecting deep spiritual storytelling and musical ambition.
+                    </p>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Makhe Sijonge I-RDP</h3>
+                    <span class="work-tag">Community Song</span>
+                    <p>
+                        A composition reflecting public life and community experience, showing the social reach of his musical voice.
+                    </p>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-icon">
+                        <i class="fas fa-fist-raised"></i>
+                    </div>
+                    <h3>Phantsi Ngobusela</h3>
+                    <span class="work-tag">Public / Community Expression</span>
+                    <p>
+                        A powerful composition associated with social awareness and community feeling, carried through performance and memory.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalogue Status -->
+    <section class="catalogue-section" id="catalogue">
+        <div class="container">
+            <div class="catalogue-box">
+                <h2>Full Song Catalogue Coming Soon</h2>
+                <p>
+                    The complete list of all 45 known songs will be added as the original booklet and other archival materials are organized. This section is intended to become a fuller reference point for titles, categories, notes, and supporting resources over time.
+                </p>
+
+                <div class="catalogue-list">
+                    <div class="catalogue-item"><i class="fas fa-check-circle"></i> Song titles from the booklet</div>
+                    <div class="catalogue-item"><i class="fas fa-check-circle"></i> Sacred and community categories</div>
+                    <div class="catalogue-item"><i class="fas fa-check-circle"></i> Notes on selected works</div>
+                    <div class="catalogue-item"><i class="fas fa-check-circle"></i> Performance references</div>
+                    <div class="catalogue-item"><i class="fas fa-check-circle"></i> Lyrics and sheet resources</div>
+                    <div class="catalogue-item"><i class="fas fa-check-circle"></i> Archive updates over time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spotlight -->
+    <section class="spotlight-section">
+        <div class="container">
+            <div class="spotlight-content">
+                <div class="spotlight-image">
+                    <img src="images/children1.jpg" alt="Performance Tribute">
+                </div>
+
+                <div class="spotlight-text">
+                    <h2>Music That Still Lives in Performance</h2>
+                    <p>
+                        The music of C.T. Ngqobe continues to live not only on paper, but in the voices of choirs, congregations, communities, and tribute performances shared across different platforms.
+                    </p>
+                    <p>
+                        This page is meant to connect the written catalogue with the living memory of performance, helping preserve both the songs themselves and the way people continue to experience them.
+                    </p>
+
+                    <ul class="spotlight-points">
+                        <li>Preserving titles and musical records</li>
+                        <li>Connecting works to performances and tributes</li>
+                        <li>Creating space for future educational resources</li>
+                        <li>Strengthening the archive for future generations</li>
+                    </ul>
+
+                    <a href="media.html" class="btn btn-outline-dark">
+                        <i class="fas fa-photo-video"></i> Explore Media Archive
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources -->
+    <section class="resources-section">
+        <div class="container">
+            <h2 class="section-title">Archive Resources</h2>
+            <p class="section-subtitle">
+                These areas can grow with time as more material becomes available and organized.
+            </p>
+
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h3>Song Titles & Listing</h3>
+                    <p>A fuller page listing all 45 compositions can be added from the booklet and archive records.</p>
+                    <a href="#" class="btn btn-outline-dark">Coming Soon</a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Lyrics & Notes</h3>
+                    <p>Selected lyrics, meanings, and historical notes may be added for educational and preservation purposes.</p>
+                    <a href="#" class="btn btn-outline-dark">Coming Soon</a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Sheet Music Archive</h3>
+                    <p>Scores, choir parts, and document resources can be added later as they are collected and prepared.</p>
+                    <a href="#" class="btn btn-outline-dark">Coming Soon</a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Performance Recordings</h3>
+                    <p>Videos and recordings by choirs and communities can help keep the catalogue alive through sound and memory.</p>
+                    <a href="media.html" class="btn btn-outline-dark">View Media</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="songs-cta">
+        <div class="container">
+            <h2>Help Preserve the Music</h2>
+            <p>
+                If you have a booklet, song title list, score, lyrics, recording, or performance connected to the works of C.T. Ngqobe, we welcome contributions that can help strengthen and expand this archive with care and accuracy.
+            </p>
+
+            <div class="cta-buttons">
+                <a href="promote.html" class="btn btn-primary">
+                    <i class="fas fa-upload"></i> Share a Performance
+                </a>
+                <a href="contact.html" class="btn btn-secondary">
+                    <i class="fas fa-envelope-open-text"></i> Contact the Foundation
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/logo.png" alt="Logo">
+                    <p>Preserving musical heritage while building future leaders.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="programs.html">Programs</a>
+                    <a href="career.html">Career Guidance</a>
+                    <a href="songs.html">Musical Works</a>
+                    <a href="funding.html">Support & Funding</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 31 Edge Road, Beacon Bay, East London, 5241</p>
+                    <p><i class="fas fa-phone"></i> 082 294 2066</p>
+                    <p><i class="fas fa-envelope"></i> sakumzingqobes@gmail.com</p>
+                    <p><i class="fas fa-envelope"></i> sakumzi@sakhysisa.co.za</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 C.T. Ngqobe Choral Foundation & Career Guidance. All rights reserved.</p>
+                <p>Created with <i class="fas fa-heart" style="color: #e63946;"></i> to honor C.T. Ngqobe's legacy</p>
+                <p class="powered-by">Powered by <a href="https://sakhysisa.co.za" target="_blank" rel="noopener" style="color: var(--secondary); font-weight: 700; text-decoration: none;">SakhySisa IT Solutions</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = navLinks.style.display === 'flex';
+
+            if (isOpen) {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.background = 'white';
+                navLinks.style.padding = '20px';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '1001';
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (!targetId || targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+
+                    if (window.innerWidth <= 768) {
+                        navLinks.style.display = 'none';
+                    }
+                }
+            });
+        });
+
+        const workCards = document.querySelectorAll('.work-card, .overview-card, .resource-card');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 100);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        workCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

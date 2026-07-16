@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - C.T. Ngqobe Foundation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/logo.png" type="image/x-icon">
+
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #d4af37;
+            --accent: #e63946;
+            --light: #f8f9fa;
+            --dark: #0d1b2a;
+            --text: #2d3748;
+            --gray: #718096;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--light);
+            color: var(--text);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 50px;
+            width: 50px;
+            object-fit: contain;
+        }
+
+        .logo h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.8rem;
+            margin: 0;
+            color: var(--primary);
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-links a.active {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .events-hero {
+            min-height: 65vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(26, 54, 93, 0.96) 0%, rgba(13, 27, 42, 0.96) 100%);
+            color: white;
+            padding: 140px 0 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .events-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.18), transparent 35%);
+            opacity: 1;
+        }
+
+        .events-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 860px;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        .events-hero h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 3.4rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .events-hero p {
+            font-size: 1.15rem;
+            margin-bottom: 35px;
+            opacity: 0.92;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Generic */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Merriweather', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 999px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 860px;
+            margin: 0 auto 40px;
+            color: var(--gray);
+            font-size: 1.08rem;
+            line-height: 1.8;
+        }
+
+        /* Intro cards */
+        .archive-overview {
+            background: white;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .overview-card {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 30px 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary);
+        }
+
+        .overview-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .overview-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.12);
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .overview-card h3 {
+            margin: 0 0 12px;
+            color: var(--primary);
+            font-size: 1.35rem;
+        }
+
+        /* Timeline */
+        .historical-timeline {
+            background: var(--light);
+        }
+
+        .timeline-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding: 30px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.14);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: 40px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 40px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 22px;
+            height: 22px;
+            background: var(--secondary);
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.25);
+            z-index: 2;
+        }
+
+        .timeline-date {
+            position: absolute;
+            top: -22px;
+            font-weight: 700;
+            color: var(--primary);
+            background: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            font-size: 1rem;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-date {
+            right: -80px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-date {
+            left: -80px;
+        }
+
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+
+        .timeline-content p {
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        /* Online links */
+        .online-archive {
+            background: white;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .link-card {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .link-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .link-card h3 {
+            margin: 0;
+            color: var(--primary);
+        }
+
+        .link-card p {
+            margin: 0;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .link-note {
+            font-size: 0.95rem;
+            color: var(--gray);
+            margin-top: 10px;
+        }
+
+        /* Gallery */
+        .events-gallery {
+            background: var(--light);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            box-shadow: var(--shadow);
+            background: #ddd;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: auto 0 0 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.85));
+            color: white;
+            padding: 20px;
+        }
+
+        .gallery-year {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 5px 14px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .gallery-overlay h4 {
+            margin: 0 0 6px;
+        }
+
+        .gallery-overlay p {
+            margin: 0;
+            font-size: 0.95rem;
+            opacity: 0.92;
+        }
+
+        /* Contribution section */
+        .preserve-history {
+            background: white;
+        }
+
+        .preserve-box {
+            max-width: 950px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+            border-radius: 20px;
+            padding: 45px 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border: 1px solid rgba(26, 54, 93, 0.08);
+        }
+
+        .preserve-box h2 {
+            font-family: 'Merriweather', serif;
+            color: var(--primary);
+            margin-top: 0;
+            font-size: 2.2rem;
+        }
+
+        .preserve-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .preserve-item {
+            background: white;
+            padding: 16px 18px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            color: var(--text);
+        }
+
+        /* CTA */
+        .events-cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline-light {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline-light:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo img {
+            height: 60px;
+            margin-bottom: 15px;
+            object-fit: contain;
+        }
+
+        .footer-links h4,
+        .footer-contact h4 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: rgba(255,255,255,0.85);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.65);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .events-hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .timeline-container::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: row !important;
+                margin-left: 40px;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .timeline-date {
+                position: relative;
+                left: 0 !important;
+                right: 0 !important;
+                top: 0;
+                margin-bottom: 12px;
+                display: inline-block;
+            }
+
+            .timeline-content {
+                margin: 0 !important;
+            }
+
+            .preserve-box h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .events-hero {
+                padding-top: 130px;
+            }
+
+            .events-hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .overview-card,
+            .link-card,
+            .event-card {
+                padding: 24px 20px;
+            }
+
+            .preserve-box {
+                padding: 35px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="images/logo.png" alt="C.T. Ngqobe Foundation Logo">
+                    <div>
+                        <h1>C.T. Ngqobe</h1>
+                        <p>Choral Foundation & Career Guidance</p>
+                    </div>
+                </div>
+
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                    <a href="about.html"><i class="fas fa-user"></i> About</a>
+                    <a href="programs.html"><i class="fas fa-music"></i> Programs</a>
+                    <a href="career.html"><i class="fas fa-graduation-cap"></i> Career</a>
+                    <a href="media.html"><i class="fas fa-video"></i> Media</a>
+                    <a href="promote.html"><i class="fas fa-megaphone"></i> Promote</a>
+                    <a href="events.html" class="active"><i class="fas fa-calendar-alt"></i> Events</a>
+                    <a href="songs.html"><i class="fas fa-list-music"></i> Songs</a>
+                    <a href="funding.html"><i class="fas fa-hand-holding-heart"></i> Support</a>
+                    <a href="contact.html" style="background: var(--secondary); color: white; padding: 10px 25px; border-radius: 20px;"><i class="fas fa-envelope"></i> Contact</a>
+                </div>
+
+                <button class="mobile-menu-btn" aria-label="Open mobile menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="events-hero">
+        <div class="container">
+            <div class="events-hero-content">
+                <h1>Events & Legacy Archive</h1>
+                <p>
+                    Explore documented moments, tribute gatherings, historical memories, and online media connected
+                    to the life and legacy of C.T. Ngqobe.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#upcoming" class="btn btn-primary"><i class="fas fa-broadcast-tower"></i> Upcoming Events</a>
+                    <a href="#timeline" class="btn btn-primary">
+                        <i class="fas fa-history"></i> View Archive
+                    </a>
+                    <a href="#online-archive" class="btn btn-outline-light">
+                        <i class="fas fa-globe"></i> Explore Online
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LIVE UPCOMING EVENTS (real-time) ===== -->
+    <style>
+        .live-events-section { padding: 80px 0; background: #f4f6fa; }
+        .live-events-head { text-align: center; margin-bottom: 40px; }
+        .live-events-head h2 { font-family: 'Merriweather', serif; color: var(--primary); font-size: 2.1rem; margin-bottom: 10px; }
+        .live-events-head p { color: var(--gray); max-width: 620px; margin: 0 auto 14px; }
+        .live-badge { display: inline-block; font-size: .75rem; font-weight: 800; letter-spacing: 1px; padding: 6px 16px; border-radius: 20px; text-transform: uppercase; }
+        .live-badge-on { background: #d4edda; color: #155724; }
+        .live-badge-demo { background: #fff3cd; color: #856404; }
+        .live-event-card { display: flex; gap: 0; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 22px; }
+        .lec-date { background: var(--primary); color: #fff; min-width: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 12px; text-align: center; }
+        .lec-day { font-family: 'Merriweather', serif; font-size: 2.4rem; font-weight: 700; line-height: 1; color: var(--secondary); }
+        .lec-mon { font-size: .82rem; margin-top: 6px; opacity: .9; }
+        .lec-body { padding: 24px 28px; flex: 1; }
+        .lec-cat { display: inline-block; background: rgba(212,175,55,.15); color: #8a6d1a; font-size: .74rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 4px 12px; border-radius: 14px; margin-bottom: 10px; }
+        .lec-body h3 { font-family: 'Merriweather', serif; color: var(--primary); font-size: 1.25rem; margin-bottom: 8px; }
+        .lec-meta { color: var(--gray); font-size: .9rem; margin-bottom: 10px; }
+        .lec-meta i { color: var(--secondary); margin-right: 4px; }
+        .lec-desc { color: var(--text); font-size: .95rem; margin-bottom: 16px; }
+        .lec-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .lec-btn { font-size: .85rem; padding: 10px 20px; }
+        .lec-empty { text-align: center; color: var(--gray); padding: 30px 0; }
+        .lec-past-heading { font-family: 'Merriweather', serif; color: var(--gray); font-size: 1.1rem; margin: 34px 0 16px; text-align: center; }
+        .lec-past-heading ~ .live-event-card { opacity: .65; }
+        .lec-admin-link { text-align: center; margin-top: 24px; }
+        .lec-admin-link a { color: var(--gray); font-size: .8rem; text-decoration: none; }
+        .lec-admin-link a:hover { color: var(--secondary); }
+        @media (max-width: 620px) {
+            .live-event-card { flex-direction: column; }
+            .lec-date { flex-direction: row; gap: 10px; min-width: 0; padding: 12px; }
+            .lec-day { font-size: 1.6rem; }
+        }
+    </style>
+    <section class="live-events-section" id="upcoming">
+        <div class="container">
+            <div class="live-events-head">
+                <h2><i class="fas fa-broadcast-tower" style="color: var(--secondary);"></i> Upcoming Events</h2>
+                <p>Tribute concerts, workshops and gatherings hosted in honour of C.T. Ngqobe — updated live as new events are announced.</p>
+                <span class="live-badge" id="live-mode-badge">Loading…</span>
+            </div>
+            <div id="live-events-grid" style="max-width: 860px; margin: 0 auto;">
+                <p class="lec-empty">Loading events…</p>
+            </div>
+            <div class="lec-admin-link">
+                <a href="events-admin.html"><i class="fas fa-lock"></i> Admin</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Archive Overview -->
+   <section class="online-archive" id="online-archive">
+    <div class="container">
+        <h2 class="section-title">Explore Online Archive</h2>
+        <p class="section-subtitle">
+            Verified online recordings, tributes, and publications that reflect the life, music, and legacy of C.T. Ngqobe.
+        </p>
+
+        <div class="links-grid">
+
+            <!-- YouTube Performance -->
+            <div class="link-card">
+                <h3><i class="fab fa-youtube" style="color:#e63946; margin-right:8px;"></i> Choral Performance</h3>
+                <p>
+                    A powerful performance of one of C.T. Ngqobe’s compositions by Voices of the Nation choir.
+                </p>
+                <a href="https://www.youtube.com/watch?v=trIPnT7dgLE" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    Watch on YouTube
+                </a>
+            </div>
+
+            <!-- YouTube Performance 2 -->
+            <div class="link-card">
+                <h3><i class="fab fa-youtube" style="color:#e63946; margin-right:8px;"></i> Choir Tribute</h3>
+                <p>
+                    A tribute performance of “Amandl'omthandazo” showing the continued impact of his music.
+                </p>
+                <a href="https://www.youtube.com/watch?v=hYXgxhVm_Mw" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    Watch Performance
+                </a>
+            </div>
+
+            <!-- Facebook Tribute -->
+            <div class="link-card">
+                <h3><i class="fab fa-facebook" style="color:#1877f2; margin-right:8px;"></i> Facebook Tribute</h3>
+                <p>
+                    A shared community performance of “Ndoba nawe’Paradesi ka Bawo” — a composition by C.T. Ngqobe.
+                </p>
+                <a href="https://www.facebook.com/100083553780277/videos/ndoba-naweparadesi-ka-bawo-a-composition-by-the-late-ct-ngqobe-conducted-by-umzi/26312781918310146/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    View on Facebook
+                </a>
+            </div>
+
+            <!-- Government Tribute -->
+            <div class="link-card">
+                <h3><i class="fas fa-landmark" style="color:var(--secondary); margin-right:8px;"></i> Official Government Tribute</h3>
+                <p>
+                    Official statement recognising the contribution of C.T. Ngqobe to arts, culture, and choral music.
+                </p>
+                <a href="https://www.gov.za/news/n-abraham-ntantiso-death-t-nqobe-19-mar-2007" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    Read Statement
+                </a>
+            </div>
+
+            <!-- News Article -->
+            <div class="link-card">
+                <h3><i class="fas fa-newspaper" style="color:var(--secondary); margin-right:8px;"></i> News Feature</h3>
+                <p>
+                    A published article highlighting his role in promoting choir music and his lasting impact.
+                </p>
+                <a href="https://www.sowetan.co.za/news/2007-03-30-ngqobe-promoted-choir-music/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    Read Article
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- Timeline -->
+    <section class="historical-timeline" id="timeline">
+        <div class="container">
+            <h2 class="section-title">Events Timeline</h2>
+            <p class="section-subtitle">
+                A respectful and developing record of significant events during the life of C.T. Ngqobe,
+                together with remembrance moments and continuing community legacy.
+            </p>
+
+            <div class="timeline-container">
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">During His Lifetime</div>
+                        <h3>Early Musical Formation</h3>
+                        <p>
+                            C.T. Ngqobe’s musical journey was shaped through faith, discipline, education, and service.
+                            Over time, he grew into a respected figure in choral music, known for his contribution as a teacher,
+                            composer, mentor, and leader.
+                        </p>
+                        <p><strong>Focus:</strong> Musical growth, teaching, mentoring, and developing choral excellence.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">Career Journey</div>
+                        <h3>Educator, Composer and Community Leader</h3>
+                        <p>
+                            Throughout his life, he played an important role in shaping singers, choirs, and communities.
+                            His contribution extended beyond performance into education, cultural influence, and the building of discipline through music.
+                        </p>
+                        <p><strong>Legacy in Action:</strong> His music and influence continue to inspire performers and audiences.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">Community Impact</div>
+                        <h3>Music, Mentorship and Cultural Preservation</h3>
+                        <p>
+                            C.T. Ngqobe’s impact reached learners, church communities, choirs, and fellow musicians.
+                            His life’s work helped preserve choral tradition while opening opportunities for younger generations to grow through music.
+                        </p>
+                        <p><strong>Contribution:</strong> Cultural preservation, youth development, and musical leadership.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">In His Honour</div>
+                        <h3>Memorial and Remembrance Gatherings</h3>
+                        <p>
+                            Following his passing, family members, friends, former students, supporters, and members of the wider community
+                            continued to gather in remembrance of his life, work, and influence.
+                        </p>
+                        <p><strong>Meaning:</strong> Gratitude, remembrance, and continued recognition of a life that touched many people.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">Legacy Years</div>
+                        <h3>Tribute Performances and Public Recognition</h3>
+                        <p>
+                            Over the years, choirs, communities, and supporters have continued to celebrate the musical and educational
+                            legacy of C.T. Ngqobe through tribute performances, gatherings, and shared stories.
+                        </p>
+                        <p><strong>Continuing Impact:</strong> His contribution remains alive through memory, performance, and community honour.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">Present Day</div>
+                        <h3>Preserving the Archive</h3>
+                        <p>
+                            This platform exists to preserve an accurate and growing record of his life and work.
+                            It creates space for verified events, photographs, stories, digital media, and contributions from those who knew him
+                            or were influenced by him.
+                        </p>
+                        <p><strong>Vision:</strong> To honour the past while building something meaningful for future generations.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Online Archive -->
+    <section class="online-archive" id="online-archive">
+        <div class="container">
+            <h2 class="section-title">Explore Online Archive</h2>
+            <p class="section-subtitle">
+                Use this section to direct visitors to existing online videos, public posts, recorded performances,
+                articles, or tribute materials connected to C.T. Ngqobe.
+            </p>
+
+            <div class="link-card">
+    <h3><i class="fab fa-youtube"></i> Featured Performance</h3>
+
+    <iframe width="100%" height="200"
+        src="https://www.youtube.com/embed/trIPnT7dgLE"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+
+    <p>Live performance of C.T. Ngqobe composition.</p>
+</div>
+
+                <div class="link-card">
+                    <h3><i class="fab fa-facebook" style="color:#1877f2; margin-right:8px;"></i> Facebook Posts & Tributes</h3>
+                    <p>
+                        Share public event posters, choir posts, remembrance messages, and community tributes already published online.
+                    </p>
+                    <a href="#" class="btn btn-primary">Add Facebook Link</a>
+                    <div class="link-note">Replace <strong>#</strong> with your public Facebook post or page link.</div>
+                </div>
+
+                <div class="link-card">
+                    <h3><i class="fas fa-newspaper" style="color:var(--secondary); margin-right:8px;"></i> Articles & Features</h3>
+                    <p>
+                        Add links to articles, write-ups, profiles, interviews, programmes, or published content that documents his contribution.
+                    </p>
+                    <a href="#" class="btn btn-primary">Add Article Link</a>
+                    <div class="link-note">Use this for news articles, blogs, memorial notices, or event write-ups.</div>
+                    <div class="link-card">
+    <h3><i class="fab fa-tiktok"></i> TikTok Tribute</h3>
+
+   <div class="link-card">
+    <h3><i class="fab fa-tiktok"></i> TikTok Community Tributes</h3>
+    <p>Real performances and tributes of C.T. Ngqobe’s music shared by the community.</p>
+
+    <!-- Video 1 -->
+    <blockquote class="tiktok-embed"
+        cite="https://www.tiktok.com/@lellarphelo98/video/7245799314390322438"
+        data-video-id="7245799314390322438"
+        style="max-width: 605px; min-width: 325px;">
+        <section></section>
+    </blockquote>
+
+    <!-- Video 2 -->
+    <blockquote class="tiktok-embed"
+        cite="https://www.tiktok.com/@tebohoradebe355/video/7386682924902485253"
+        data-video-id="7386682924902485253"
+        style="max-width: 605px; min-width: 325px;">
+        <section></section>
+    </blockquote>
+
+    <!-- Video 3 -->
+    <blockquote class="tiktok-embed"
+        cite="https://www.tiktok.com/@meadowlands_chora/video/7483936509909814533"
+        data-video-id="7483936509909814533"
+        style="max-width: 605px; min-width: 325px;">
+        <section></section>
+    </blockquote>
+
+</div>
+
+<!-- TikTok Script (VERY IMPORTANT - only once in page) -->
+<script async src="https://www.tiktok.com/embed.js"></script>
+        <section></section>
+    </blockquote>
+
+</div>
+
+<script async src="https://www.tiktok.com/embed.js"></script>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="events-gallery">
+        <div class="container">
+            <h2 class="section-title">Photo Archive</h2>
+            <p class="section-subtitle">
+                A visual collection of memories, gatherings, and community moments connected to the life and legacy of C.T. Ngqobe.
+            </p>
+
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openModal('images/children1.jpg', 'Archive Photo - Community Gathering')">
+                    <img src="images/children1.jpg" alt="Archive Photo 1">
+                    <div class="gallery-overlay">
+                        <span class="gallery-year">Archive</span>
+                        <h4>Community Gathering</h4>
+                        <p>From the C.T. Ngqobe legacy collection</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal('images/children2.jpg', 'Archive Photo - Choir Tribute')">
+                    <img src="images/children2.jpg" alt="Archive Photo 2">
+                    <div class="gallery-overlay">
+                        <span class="gallery-year">Legacy</span>
+                        <h4>Choir Tribute</h4>
+                        <p>Musical remembrance and celebration</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal('images/children3.jpg', 'Archive Photo - Historical Moment')">
+                    <img src="images/children3.jpg" alt="Archive Photo 3">
+                    <div class="gallery-overlay">
+                        <span class="gallery-year">History</span>
+                        <h4>Historical Moment</h4>
+                        <p>A preserved memory from the collection</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal('images/children4.jpg', 'Archive Photo - Community Event')">
+                    <img src="images/children4.jpg" alt="Archive Photo 4">
+                    <div class="gallery-overlay">
+                        <span class="gallery-year">Archive</span>
+                        <h4>Community Event</h4>
+                        <p>Legacy remembered through gathering</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal('images/children5.jpg', 'Archive Photo - Celebration of Legacy')">
+                    <img src="images/children5.jpg" alt="Archive Photo 5">
+                    <div class="gallery-overlay">
+                        <span class="gallery-year">Tribute</span>
+                        <h4>Celebration of Legacy</h4>
+                        <p>Honouring a life of music and impact</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal('images/children6.jpg', 'Archive Photo - Shared Memory')">
+                    <img src="images/children6.jpg" alt="Archive Photo 6">
+                    <div class="gallery-overlay">
+                        <span class="gallery-year">Memory</span>
+                        <h4>Shared Memory</h4>
+                        <p>Part of the growing historical archive</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preserve History -->
+    <section class="preserve-history">
+        <div class="container">
+            <div class="preserve-box">
+                <h2>Help Us Preserve the History</h2>
+                <p style="max-width: 780px; margin: 0 auto; line-height: 1.9; color: var(--gray);">
+                    If you have verified event details, programmes, recordings, photos, online links, or memories connected
+                    to C.T. Ngqobe, we invite you to share them so this archive can continue to grow with accuracy and dignity.
+                </p>
+
+                <div class="preserve-list">
+                    <div class="preserve-item"><i class="fas fa-check-circle" style="color: var(--secondary); margin-right:8px;"></i> Old event programmes</div>
+                    <div class="preserve-item"><i class="fas fa-check-circle" style="color: var(--secondary); margin-right:8px;"></i> Photos and gallery images</div>
+                    <div class="preserve-item"><i class="fas fa-check-circle" style="color: var(--secondary); margin-right:8px;"></i> Verified dates and locations</div>
+                    <div class="preserve-item"><i class="fas fa-check-circle" style="color: var(--secondary); margin-right:8px;"></i> Video or audio recordings</div>
+                    <div class="preserve-item"><i class="fas fa-check-circle" style="color: var(--secondary); margin-right:8px;"></i> Newspaper or online links</div>
+                    <div class="preserve-item"><i class="fas fa-check-circle" style="color: var(--secondary); margin-right:8px;"></i> Personal memories and tributes</div>
+                </div>
+
+                <div style="display:flex; gap:15px; justify-content:center; flex-wrap:wrap;">
+                    <a href="promote.html" class="btn btn-primary">
+                        <i class="fas fa-upload"></i> Share a Contribution
+                    </a>
+                    <a href="contact.html" class="btn btn-secondary">
+                        <i class="fas fa-envelope"></i> Contact the Foundation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="events-cta">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">A Legacy That Still Speaks</h2>
+            <p style="font-size: 1.15rem; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.8;">
+                Through music, memory, and community, the legacy of C.T. Ngqobe continues to inspire.
+                This archive is not only a record of the past — it is a bridge to future generations.
+            </p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="media.html" class="btn btn-primary">
+                    <i class="fas fa-photo-video"></i> View Media
+                </a>
+                <a href="about.html" class="btn btn-outline-light">
+                    <i class="fas fa-user"></i> Learn More About His Life
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/logo.png" alt="Logo">
+                    <p>Preserving musical heritage while building future leaders.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="programs.html">Programs</a>
+                    <a href="career.html">Career Guidance</a>
+                    <a href="events.html">Events & Archive</a>
+                    <a href="funding.html">Support & Funding</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 31 Edge Road, Beacon Bay, East London, 5241</p>
+                    <p><i class="fas fa-phone"></i> 082 294 2066</p>
+                    <p><i class="fas fa-envelope"></i> sakumzingqobes@gmail.com</p>
+                    <p><i class="fas fa-envelope"></i> sakumzi@sakhysisa.co.za</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 C.T. Ngqobe Choral Foundation & Career Guidance. All rights reserved.</p>
+                <p>Created with <i class="fas fa-heart" style="color: #e63946;"></i> to honor C.T. Ngqobe's legacy</p>
+                <p class="powered-by">Powered by <a href="https://sakhysisa.co.za" target="_blank" rel="noopener" style="color: var(--secondary); font-weight: 700; text-decoration: none;">SakhySisa IT Solutions</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Image Modal -->
+    <div class="modal" id="imageModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 2000; justify-content: center; align-items: center; padding: 20px;">
+        <button class="close-modal" onclick="closeModal()" style="position: absolute; top: 20px; right: 30px; color: white; font-size: 40px; background: none; border: none; cursor: pointer;">&times;</button>
+        <div class="modal-content" style="max-width: 90%; max-height: 90%;">
+            <img id="modalImage" src="" alt="" style="max-width: 100%; max-height: 75vh; width: auto; height: auto; margin: 0 auto; border-radius: 8px;">
+            <div style="color: white; text-align: center; margin-top: 15px; font-size: 1.1rem;" id="modalCaption"></div>
+        </div>
+    </div>
+
+    <script>
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = navLinks.style.display === 'flex';
+
+            if (isOpen) {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.background = 'white';
+                navLinks.style.padding = '20px';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '1001';
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (!targetId || targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+
+                    if (window.innerWidth <= 768) {
+                        navLinks.style.display = 'none';
+                    }
+                }
+            });
+        });
+
+        function openModal(src, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+
+            modalImage.src = src;
+            modalImage.alt = caption;
+            modalCaption.textContent = caption;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target.id === 'imageModal') {
+                closeModal();
+            }
+        });
+
+        const timelineItems = document.querySelectorAll('.timeline-content');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 100);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        timelineItems.forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(item);
+        });
+    </script>
+    <script src="js/site-config.js"></script>
+    <script src="js/events-data.js"></script>
+    <script src="js/live-events.js"></script>
+</body>
+</html>
